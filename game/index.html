@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — a physics sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1420; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+    padding: 6px 10px;
+    background: rgba(16, 22, 34, 0.88);
+    border-bottom: 1px solid #3d4c63;
+    color: #f2f5f9;
+  }
+  .logo { font-weight: 800; font-size: 16px; letter-spacing: 1px; color: #ffb703; white-space: nowrap; }
+  .logo span { color: #f2f5f9; font-weight: 600; font-size: 12px; letter-spacing: 0; }
+  .group { display: flex; gap: 4px; flex-wrap: nowrap; }
+  button {
+    font: inherit; font-size: 12px; font-weight: 600; color: #f2f5f9;
+    background: #252b38; border: 1px solid #3d4c63; border-radius: 7px;
+    padding: 5px 8px; cursor: pointer; white-space: nowrap;
+  }
+  button:hover { background: #323b4d; }
+  button.active { background: #ffb703; color: #1a1405; border-color: #ffb703; }
+  button.danger.active { background: #ef476f; border-color: #ef476f; color: #fff; }
+  #challenge-name { font-size: 12px; font-weight: 700; color: #9fb0c3; white-space: nowrap; }
+  #score { font-size: 12px; font-weight: 700; color: #ffd23f; white-space: nowrap; margin-left: auto; }
+  #help {
+    position: fixed; top: 50px; right: 14px; z-index: 11; width: 320px;
+    background: rgba(16, 22, 34, 0.95); border: 1px solid #3d4c63; border-radius: 12px;
+    padding: 16px 18px; color: #f2f5f9; font-size: 14px; line-height: 1.55;
+  }
+  #help h2 { margin: 0 0 8px; font-size: 17px; color: #ffb703; }
+  #help p { margin: 6px 0; }
+  #help kbd { background: #252b38; border: 1px solid #3d4c63; border-radius: 4px; padding: 1px 6px; font-size: 12px; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" aria-label="Tumbleworks: a 2D physics sandbox. Build with beams, boxes, balls, wheels and ropes, then reach the star, cross the gap, or knock the tower down."></canvas>
+<div id="bar">
+  <div class="logo">TUMBLEWORKS <span>physics sandbox</span></div>
+  <div class="group" role="toolbar" aria-label="Build tools">
+    <button data-tool="beam" title="Drag to lay a wooden beam (1)">Beam</button>
+    <button data-tool="box" title="Click to drop a wooden crate (2)">Box</button>
+    <button data-tool="ball" title="Click to drop a heavy ball (3)">Ball</button>
+    <button data-tool="wheel" title="Click to drop a rolling wheel (4)">Wheel</button>
+    <button data-tool="rope" title="Drag to hang a rope (5)">Rope</button>
+    <button data-tool="pin" title="Click a joint to nail it down (6)">Pin</button>
+    <button data-tool="bomb" class="danger" title="Click to detonate (7)">Bomb</button>
+    <button data-tool="erase" title="Click or drag to remove parts (8)">Erase</button>
+    <button data-tool="grab" title="Drag parts around by hand (9)">Grab</button>
+  </div>
+  <div class="group" role="toolbar" aria-label="Challenges">
+    <button data-challenge="star" class="active">★ Star</button>
+    <button data-challenge="gap">Gap</button>
+    <button data-challenge="tower">Tower</button>
+  </div>
+  <span id="challenge-name">Reach the Star</span>
+  <span id="score">Score 0 · Best 0</span>
+  <div class="group">
+    <button id="clearBtn" title="Clear the scene (C)">Clear</button>
+    <button id="muteBtn" title="Mute sound (M)">Sound: On</button>
+    <button id="helpBtn" title="Help (H)">?</button>
+  </div>
+</div>
+<div id="help" hidden>
+  <h2>How to play</h2>
+  <p><b>Build</b> with Beam, Box, Ball, Wheel and Rope — drag beams and ropes, click to drop the rest. <b>Pin</b> nails a joint down; <b>Grab</b> drags parts by hand; <b>Bomb</b> blows things apart.</p>
+  <p><b>Challenges:</b> reach the golden star on the ledge, bridge the chasm and roll a wheel across, or topple the tower. Each win is +100.</p>
+  <p>Keys <kbd>1</kbd>–<kbd>9</kbd> pick tools, <kbd>R</kbd> clears, <kbd>M</kbd> mutes, <kbd>C</kbd> clears the scene, <kbd>H</kbd> shows this panel.</p>
+  <p>Wood snaps under strain — listen for the creak. Wheels really roll; ropes really swing.</p>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
